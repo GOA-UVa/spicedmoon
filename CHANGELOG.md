@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 [//]: # "## [unreleased] - yyyy-mm-dd"
 
+## [unreleased] - yyyy-mm-dd
+
+### Fixed
+- `coordinates._change_frames` only worked with same-body and earth to moon, now moon to earth works too
+
 ## [1.1.0] - 2025-12-12
 
 ### Added

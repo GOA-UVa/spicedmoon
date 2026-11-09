@@ -92,17 +92,23 @@ def to_planetographic_same_frame(
 def _change_frames(
     coords: np.ndarray, source_frame: str, target_frame: str, et: float
 ) -> np.ndarray:
-    if "MOON" not in target_frame:
+    moon_in_source = "MOON" in source_frame
+    moon_in_target = "MOON" in target_frame
+    # Pure rotation
+    if moon_in_source == moon_in_target:
         trans_matrix = spice.pxform(source_frame, target_frame, et)
         return spice.mxv(trans_matrix, coords)
-    moon_pos_satref, _ = spice.spkpos("MOON", et, source_frame, "NONE", "EARTH")
+    if moon_in_target:
+        # Earth -> Moon: to lunar center and rotate
+        moon_pos, _ = spice.spkpos("MOON", et, source_frame, "NONE", "EARTH")
+        rotation = spice.pxform(source_frame, target_frame, et)
+        translated = np.asarray(coords, dtype=float) - np.asarray(moon_pos, dtype=float)
+        return spice.mxv(rotation, translated)
+    # Moon -> Earth: rotate and to lunar center
+    moon_pos, _ = spice.spkpos("MOON", et, target_frame, "NONE", "EARTH")
     rotation = spice.pxform(source_frame, target_frame, et)
-    # set moon center as zero point
-    sat_pos_translate = np.zeros(3)
-    sat_pos_translate[0] = coords[0] - moon_pos_satref[0]
-    sat_pos_translate[1] = coords[1] - moon_pos_satref[1]
-    sat_pos_translate[2] = coords[2] - moon_pos_satref[2]
-    return spice.mxv(rotation, sat_pos_translate)
+    rotated = spice.mxv(rotation, coords)
+    return rotated + np.asarray(moon_pos, dtype=float)
 
 
 def to_rectangular_multiple(
