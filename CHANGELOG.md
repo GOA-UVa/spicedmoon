@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   for timezone-naive datetimes.
 - `angular.get_colat_deg` returned wrong colatitudes for negative latitudes and poles. Now it's fixed,
   and also rejects out-of-range latitudes.
+- `angular.get_zn_az` normalized longitude incorrectly for positive longitudes.
 
 ## [1.1.0] - 2025-12-12
 

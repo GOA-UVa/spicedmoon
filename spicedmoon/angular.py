@@ -73,7 +73,7 @@ def get_zn_az(
                 "latitude and longitude must be provided when `in_sez` is False"
             )
         colat = get_colat_deg(latitude)
-        lon_rad = ((longitude % 180) + 180) * spice.rpd()
+        lon_rad = (((longitude + 180) % 360) - 180) * spice.rpd()
         colat_rad = colat * spice.rpd()
         bf2tp = spice.eul2m(-lon_rad, -colat_rad, 0, 3, 2, 3)
         state_pos_zenith = spice.mtxv(bf2tp, state_pos_zenith)
