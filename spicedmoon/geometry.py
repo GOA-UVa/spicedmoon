@@ -2,13 +2,14 @@
 Compute main lunar geometries
 """
 import os
-from typing import List, Tuple
+from datetime import datetime
+from typing import List, Tuple, Union
 
 import numpy as np
 import spiceypy as spice
 
 from .angular import get_zn_az, get_phase_sign
-from .basics import furnsh_safer, get_radii_moon
+from .basics import dt_to_str, furnsh_safer, get_radii_moon
 from .types import MoonData
 from .constants import BASIC_KERNELS, MOON_KERNELS
 from .coordinates import (
@@ -124,14 +125,15 @@ def _get_moon_data_xyzs(
 
 def _get_moon_datas_xyzs(
     xyzs: List[Tuple[float, float, float]],
-    dts: List[str],
+    dts: Union[List[str], List[datetime]],
     source_frame: str,
     target_frame: str,
     angular_frame: str,
     intercept_ellipsoid: bool,
 ) -> List[MoonData]:
+    utc_times = dt_to_str(dts)
     mds = []
-    for xyz, dt in zip(xyzs, dts):
+    for xyz, dt in zip(xyzs, utc_times):
         et = spice.str2et(dt)
         md = _get_moon_data_xyzs(
             xyz, et, source_frame, target_frame, angular_frame, intercept_ellipsoid
@@ -142,7 +144,7 @@ def _get_moon_datas_xyzs(
 
 def get_moon_datas_xyzs(
     xyzs: List[Tuple[float, float, float]],
-    dts: List[str],
+    dts: Union[List[str], List[datetime]],
     kernels_path: str,
     source_frame: str = "J2000",
     target_frame: str = "MOON_ME",
@@ -192,7 +194,7 @@ def get_moon_datas_xyzs(
 
 def get_moon_datas_llhs(
     llhs: List[Tuple[float, float, float]],
-    dts: List[str],
+    dts: Union[List[str], List[datetime]],
     kernels_path: str,
     body: str = "EARTH",
     source_planetographic_frame: str = "ITRF93",
@@ -236,11 +238,12 @@ def get_moon_datas_llhs(
     list of MoonData
         List of the calculated MoonDatas
     """
+    utc_times = dt_to_str(dts)
     kernels = BASIC_KERNELS + MOON_KERNELS
     for kernel in kernels:
         k_path = os.path.join(kernels_path, kernel)
         furnsh_safer(k_path)
-    ets = spice.str2et(dts)
+    ets = spice.str2et(utc_times)
     xyzs = [
         to_rectangular_multiple(
             [llh], body, [et], source_planetographic_frame, source_rectangular_frame
@@ -249,7 +252,7 @@ def get_moon_datas_llhs(
     ]
     mds = _get_moon_datas_xyzs(
         xyzs,
-        dts,
+        utc_times,
         source_rectangular_frame,
         target_frame,
         angular_frame,

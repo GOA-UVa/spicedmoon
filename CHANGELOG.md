@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `angular.get_colat_deg` returned wrong colatitudes for negative latitudes and poles. Now it's fixed,
   and also rejects out-of-range latitudes.
 - `angular.get_zn_az` normalized longitude incorrectly for positive longitudes.
+- Direct geometry functions now convert `datetime` inputs with `dt_to_str` as documented.
 
 ## [1.1.0] - 2025-12-12
 
