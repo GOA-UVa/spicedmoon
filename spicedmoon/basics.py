@@ -36,12 +36,12 @@ def _is_dt_tz_aware(dt: datetime) -> bool:
     dt: datetime
         Datetime to check timezone-awareness
 
-    Result
-    ------
+    Returns
+    -------
     is_aware: bool
         Timezone-awareness of the datetime
     """
-    return dt.tzinfo is None or dt.tzinfo.utcoffset(dt) is None
+    return dt.tzinfo is not None and dt.tzinfo.utcoffset(dt) is not None
 
 
 def dt_to_str(dts: Union[List[datetime], List[str]]) -> List[str]:
