@@ -89,15 +89,17 @@ def get_colat_deg(lat_deg: float) -> float:
 
     Parameters
     ----------
-    lat: float
-        Latitude in decimal degrees
+    lat_deg: float
+        Latitude in decimal degrees, in the [-90, 90] range.
 
     Returns
     -------
     colat: float
-        Colatitude associated to `lat`.
+        Colatitude associated to `lat_deg`.
     """
-    return 90 - (lat_deg % 90)
+    if lat_deg < -90 or lat_deg > 90:
+        raise ValueError("latitude must be between -90 and 90 degrees")
+    return 90 - lat_deg
 
 
 def get_phase_sign(sun_lon_rad: float, obs_lon_rad: float):
