@@ -18,6 +18,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `angular.get_zn_az` normalized longitude incorrectly for positive longitudes.
 - Direct geometry functions now convert `datetime` inputs with `dt_to_str` as documented.
 - Direct geometry warns when `target_frame` is not a lunar frame.
+- `import spicedmoon.spicedmoon` now works through an importable compatibility shim
+  that re-exports the deprecated API with a `FutureWarning`.
 
 ## [1.1.0] - 2025-12-12
 

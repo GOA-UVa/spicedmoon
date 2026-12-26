@@ -1,6 +1,7 @@
 """
 Calculation of observer-lunar geometries using NASA's SPICE toolbox.
 """
+from importlib import import_module as _import_module
 from typing import TYPE_CHECKING as _TYPE_CHECKING
 
 from .custombody.preexisting import get_moon_datas_from_extra_kernels
@@ -15,10 +16,9 @@ from .types import MoonData, MoonSunData
 
 def __getattr__(name):
     if name == "spicedmoon":
-        from . import deprecated as _spicedmoon
-        return _spicedmoon
+        return _import_module(f"{__name__}.spicedmoon")
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
 if _TYPE_CHECKING:
-    from . import deprecated
+    from . import spicedmoon
