@@ -8,7 +8,7 @@ from datetime import datetime
 import spiceypy as spice
 
 from ..types import MoonData
-from ..basics import furnsh_safer, dt_to_str
+from ..basics import furnsh_safer, dt_to_str, is_lunar_frame
 from .core import get_moon_datas_body_ellipsoid_id
 from ..constants import BASIC_KERNELS, MOON_KERNELS
 from .customkernel import (
@@ -115,7 +115,7 @@ def _create_earth_point_kernel(
         Name of the frame which the location point will be referencing.
     """
     kernels = BASIC_KERNELS
-    if "MOON" in source_frame or "MOON" in target_frame:
+    if is_lunar_frame(source_frame) or is_lunar_frame(target_frame):
         kernels += MOON_KERNELS
     for kernel in kernels:
         k_path = os.path.join(kernels_path, kernel)

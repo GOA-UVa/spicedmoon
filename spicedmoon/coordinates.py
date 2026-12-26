@@ -6,6 +6,8 @@ from typing import List, Tuple
 import spiceypy as spice
 import numpy as np
 
+from .basics import is_lunar_frame
+
 
 def to_rectangular_same_frame(
     latlonheights: List[Tuple[float, float, float]],
@@ -92,8 +94,8 @@ def to_planetographic_same_frame(
 def _change_frames(
     coords: np.ndarray, source_frame: str, target_frame: str, et: float
 ) -> np.ndarray:
-    moon_in_source = "MOON" in source_frame
-    moon_in_target = "MOON" in target_frame
+    moon_in_source = is_lunar_frame(source_frame)
+    moon_in_target = is_lunar_frame(target_frame)
     # Pure rotation
     if moon_in_source == moon_in_target:
         trans_matrix = spice.pxform(source_frame, target_frame, et)

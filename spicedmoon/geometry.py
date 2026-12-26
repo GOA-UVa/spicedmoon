@@ -2,6 +2,7 @@
 Compute main lunar geometries
 """
 import os
+import warnings
 from datetime import datetime
 from typing import List, Tuple, Union
 
@@ -9,7 +10,7 @@ import numpy as np
 import spiceypy as spice
 
 from .angular import get_zn_az, get_phase_sign
-from .basics import dt_to_str, furnsh_safer, get_radii_moon
+from .basics import dt_to_str, furnsh_safer, get_radii_moon, is_lunar_frame
 from .types import MoonData
 from .constants import BASIC_KERNELS, MOON_KERNELS
 from .coordinates import (
@@ -48,6 +49,15 @@ def _get_distance_moon(pos_moonref: np.ndarray):
     return distance
 
 
+def _warn_if_not_lunar_target(target_frame: str) -> None:
+    if not is_lunar_frame(target_frame):
+        warnings.warn(
+            f"target_frame {target_frame!r} is not a lunar frame; selenographic results may not be meaningful.",
+            UserWarning,
+            stacklevel=3,
+        )
+
+
 def _get_moon_data_xyzs(
     xyz: Tuple[float, float, float],
     et: float,
@@ -58,9 +68,8 @@ def _get_moon_data_xyzs(
 ) -> MoonData:
     sun_pos_moonref, lightime = spice.spkpos("SUN", et, target_frame, "NONE", "MOON")
     # sun_pos_satref, lighttime = spice.spkpos("SUN", et, source_frame, "NONE", "EARTH")
-    obs_body = "EARTH"
-    if "MOON" in source_frame and "MOON" in target_frame:
-        obs_body = "MOON"
+    # Input coordinates are Moon-centered if their source frame is lunar, otherwise Earth-centered.
+    obs_body = "MOON" if is_lunar_frame(source_frame) else "EARTH"
     moon_pos_satref, lightime = spice.spkpos("MOON", et, source_frame, "NONE", obs_body)
     rotation = spice.pxform(source_frame, target_frame, et)
     # set moon center as zero point
@@ -181,6 +190,7 @@ def get_moon_datas_xyzs(
     list of MoonData
         List of the calculated MoonDatas
     """
+    _warn_if_not_lunar_target(target_frame)
     kernels = BASIC_KERNELS + MOON_KERNELS
     for kernel in kernels:
         k_path = os.path.join(kernels_path, kernel)
@@ -238,6 +248,7 @@ def get_moon_datas_llhs(
     list of MoonData
         List of the calculated MoonDatas
     """
+    _warn_if_not_lunar_target(target_frame)
     utc_times = dt_to_str(dts)
     kernels = BASIC_KERNELS + MOON_KERNELS
     for kernel in kernels:

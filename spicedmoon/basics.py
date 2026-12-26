@@ -28,6 +28,11 @@ def furnsh_safer(k_path: str):
         spice.furnsh(k_path)
 
 
+def is_lunar_frame(frame: str) -> bool:
+    """Return whether a reference frame name belongs to a lunar frame."""
+    return "MOON" in frame
+
+
 def _is_dt_tz_aware(dt: datetime) -> bool:
     """Checks if a datetime is timezone aware or not
 

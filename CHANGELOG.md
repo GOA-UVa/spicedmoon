@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and also rejects out-of-range latitudes.
 - `angular.get_zn_az` normalized longitude incorrectly for positive longitudes.
 - Direct geometry functions now convert `datetime` inputs with `dt_to_str` as documented.
+- Direct geometry warns when `target_frame` is not a lunar frame.
 
 ## [1.1.0] - 2025-12-12
 
