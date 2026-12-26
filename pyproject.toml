@@ -55,14 +55,6 @@ include = ["spicedmoon*"]
 root = "."
 fallback_version = "1"
 
-[tool.versioneer]
-VCS = "git"
-style = "pep440"
-versionfile_source = "spicedmoon/_version.py"
-versionfile_build = "spicedmoon/_version.py"
-tag_prefix = ""
-parentdir_prefix = ""
-
 [tool.flake8]
 exclude = ["docs"]
 max-line-length = 120
