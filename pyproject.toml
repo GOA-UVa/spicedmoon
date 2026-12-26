@@ -42,6 +42,23 @@ dependencies = [
     "spiceypy>=5.0.0",
 ]
 
+[project.optional-dependencies]
+test = [
+    "ephem",
+    "pylunar",
+    "pytest",
+]
+examples = [
+    "ephem",
+    "matplotlib",
+    "pylunar",
+]
+dev = [
+    "mypy",
+    "pre-commit",
+    "ruff",
+]
+
 [project.urls]
 Homepage = "https://github.com/GOA-UVa/spicedmoon"
 Repository = "https://github.com/GOA-UVa/spicedmoon.git"
@@ -55,20 +72,18 @@ include = ["spicedmoon*"]
 root = "."
 fallback_version = "1"
 
-[tool.flake8]
+[tool.ruff]
+line-length = 120
 exclude = ["docs"]
-max-line-length = 120
-extend-ignore = ["W291"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I"]
+ignore = ["W291"]
 
 [tool.mypy]
 allow_untyped_globals = true
 ignore_missing_imports = true
 
-[tool.mypy-setup]
-ignore_errors = true
-
-[tool.mypy-tests]
-ignore_errors = true
-
-[tool.mypy-versioneer]
+[[tool.mypy.overrides]]
+module = ["tests.*", "examples.*"]
 ignore_errors = true
