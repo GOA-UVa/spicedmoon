@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-import spicedmoon as spm
-import pylunar
-from typing import Tuple
 from datetime import datetime, timezone
+from typing import Tuple
+
+import pylunar
+
+import spicedmoon as spm
 
 
 def _decdeg2dms(dd: float) -> Tuple[int, int, int]:
@@ -49,9 +51,7 @@ def main():
     alt = 705
     frame = "ITRF93"
     correction = True
-    moon_datas = spm.get_moon_datas(
-        lat, lon, alt, utc_times, kernels_path, correction, frame, False
-    )
+    moon_datas = spm.get_moon_datas(lat, lon, alt, utc_times, kernels_path, correction, frame, False)
     moon_datas_extra = spm.get_moon_datas_from_extra_kernels(
         dt_times,
         kernels_path,
@@ -62,9 +62,7 @@ def main():
         False,
     )
 
-    md_izana = spm.get_moon_datas(
-        iz_lat, iz_lon, 2373, utc_times, kernels_path, correction, frame, False
-    )
+    md_izana = spm.get_moon_datas(iz_lat, iz_lon, 2373, utc_times, kernels_path, correction, frame, False)
     mde_izana = spm.get_moon_datas_from_extra_kernels(
         dt_times,
         kernels_path,
@@ -75,9 +73,7 @@ def main():
         False,
     )
 
-    md_oxf = spm.get_moon_datas(
-        oxf_lat, oxf_lon, oxf_alt, utc_times, kernels_path, correction, frame, False
-    )
+    md_oxf = spm.get_moon_datas(oxf_lat, oxf_lon, oxf_alt, utc_times, kernels_path, correction, frame, False)
     mde_oxf = spm.get_moon_datas_from_extra_kernels(
         dt_times,
         kernels_path,

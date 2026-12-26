@@ -2,6 +2,7 @@
 
 import spicedmoon as spm
 
+
 def main():
     utc_times = ["2022-01-17 01:00:00"]
     kernels_path = "kernels"
@@ -12,6 +13,7 @@ def main():
         md = spm.get_moon_datas(iz_lat, iz_lon, alt, utc_times, kernels_path)[0]
         print("Altitude: {}".format(alt))
         print("Azimuth: {}, Zenith: {}, Phase: {}".format(md.azimuth, md.zenith, md.mpa_deg))
+
 
 if __name__ == "__main__":
     main()
