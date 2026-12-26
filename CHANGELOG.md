@@ -20,6 +20,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Direct geometry warns when `target_frame` is not a lunar frame.
 - `import spicedmoon.spicedmoon` now works through an importable compatibility shim
   that re-exports the deprecated API with a `FutureWarning`.
+- Packaging metadata now requires `setuptools>=77` and Python `>=3.9`, matching PEP 639 metadata.
+
+### Removed
+- Dropped support for Python 3.7 and 3.8.
 
 ## [1.1.0] - 2025-12-12
 
